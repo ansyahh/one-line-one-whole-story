@@ -56,6 +56,14 @@ def check_story(text):
         "keep showing up"
     ):
         problems.append("the ending must land on the final words")
+    # Economy, the judge's fourth criterion: a fragment is not a story, and
+    # filler words cost the story something. The line has to carry a full
+    # idea (at least 100 characters and 20 words) with no filler in it.
+    if len(text) < 100 or len(text.split()) < 20:
+        problems.append("story is too short to hold a whole tiny story")
+    for filler in ("very", "really", "just", "quite", "actually"):
+        if " %s " % filler in " " + text.lower() + " ":
+            problems.append("story carries filler %r" % filler)
     return problems
 
 
